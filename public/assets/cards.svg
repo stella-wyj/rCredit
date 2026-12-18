@@ -1,36 +1,70 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 258" fill="none">
   <defs>
-    <linearGradient id="mint" x2=".85" y2="1"><stop stop-color="#dbfff2"/><stop offset=".45" stop-color="#83e6d3"/><stop offset="1" stop-color="#2cbcb9"/></linearGradient>
-    <linearGradient id="rose" x2="1" y2=".55"><stop stop-color="#c0abff"/><stop offset=".55" stop-color="#ffb7db"/><stop offset="1" stop-color="#ffd9aa"/></linearGradient>
-    <linearGradient id="violet" x1="0" x2="1" y1="1" y2="0"><stop stop-color="#271b8b"/><stop offset=".45" stop-color="#5032dc"/><stop offset=".82" stop-color="#8569ff"/><stop offset="1" stop-color="#b59cff"/></linearGradient>
-    <linearGradient id="sheen" x2=".95" y2=".3"><stop stop-color="#d4aeff"/><stop offset="1" stop-color="#7099ff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="graphite" x2=".76" y2="1">
+      <stop stop-color="#676666"/><stop offset=".34" stop-color="#353538"/><stop offset=".69" stop-color="#19191b"/><stop offset="1" stop-color="#454549"/>
+    </linearGradient>
+    <linearGradient id="gold" x1=".1" y1=".85" x2=".95" y2=".1">
+      <stop stop-color="#8a622c"/><stop offset=".34" stop-color="#d4a553"/><stop offset=".66" stop-color="#ffedb7"/><stop offset=".79" stop-color="#f2ce85"/><stop offset="1" stop-color="#b88636"/>
+    </linearGradient>
+    <linearGradient id="onyx" x2=".9" y2=".65">
+      <stop stop-color="#434346"/><stop offset=".29" stop-color="#232325"/><stop offset=".63" stop-color="#0b0b0d"/><stop offset="1" stop-color="#19191a"/>
+    </linearGradient>
+    <linearGradient id="rim" x2="1" y2=".3">
+      <stop stop-color="#ffe7b1"/><stop offset=".32" stop-color="#8c6e3f"/><stop offset=".6" stop-color="#4b3d29"/><stop offset=".88" stop-color="#f8d681"/><stop offset="1" stop-color="#9c723a"/>
+    </linearGradient>
+    <linearGradient id="etch" gradientUnits="userSpaceOnUse" x1="5" y1="28" x2="203" y2="90">
+      <stop stop-color="#eedcb1" stop-opacity="0"/><stop offset=".34" stop-color="#d79f4c"/><stop offset=".63" stop-color="#ffebaa"/><stop offset=".83" stop-color="#e5a84b"/><stop offset="1" stop-color="#97703c"/>
+    </linearGradient>
+    <pattern id="grain" patternUnits="userSpaceOnUse" width="3" height="3" patternTransform="rotate(25)">
+      <path stroke="#fff" stroke-width=".45" opacity=".15" d="M0 0h3M0 1.5h3"/>
+      <path stroke="#000" stroke-width=".5" opacity=".17" d="M0 1h3"/>
+    </pattern>
     <linearGradient id="chip" x2=".85" y2=".8"><stop stop-color="#fff4ce"/><stop offset=".4" stop-color="#fbd99a"/><stop offset=".72" stop-color="#ffefc7"/><stop offset="1" stop-color="#eac17b"/></linearGradient>
-    <filter id="shadow" x="-40%" y="-50%" width="180%" height="210%"><feDropShadow dx="0" dy="11" stdDeviation="10" flood-color="#2b166f" flood-opacity=".22"/></filter>
+    <filter id="shadow" x="-40%" y="-50%" width="180%" height="210%"><feDropShadow dx="0" dy="10" stdDeviation="9" flood-color="#000" flood-opacity=".72"/></filter>
     <rect id="base" width="210" height="132" rx="14"/><clipPath id="cut"><use href="#base"/></clipPath>
-    <g id="waves" stroke="white" stroke-opacity=".5" stroke-width=".65"><path id="wave" d="M-6 100C80 114 100 40 150 45S216 107 250 84"/><use href="#wave" y="4"/><use href="#wave" y="8"/><use href="#wave" y="12"/><use href="#wave" y="16"/><use href="#wave" y="20"/><use href="#wave" y="24"/></g>
+    <g id="waves" stroke="url(#etch)" stroke-width=".6">
+      <path id="wave" d="M-25 66C28 70 69 123 123 68S174-4 245 7"/>
+      <use href="#wave" y="3"/><use href="#wave" y="6"/><use href="#wave" y="9"/><use href="#wave" y="12"/><use href="#wave" y="15"/>
+    </g>
     <path id="star" d="M0-15C1-4 4-1 14 0 4 1 1 5 0 15-1 5-4 1-14 0-4-1-1-4 0-15"/>
-    <g id="tap" stroke="white" stroke-width="2.2" stroke-linecap="round"><path d="M0 0q3 4 0 8M4-3q5 7 0 14M8-6q7 10 0 20M12-9q9 13 0 26"/></g>
+    <g id="tap" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M0 0q3 4 0 8M4-3q5 7 0 14M8-6q7 10 0 20M12-9q9 13 0 26"/></g>
   </defs>
-  <g transform="translate(82 93) rotate(-21)" filter="url(#shadow)">
-    <use href="#base" fill="#54bfb2" y="2"/><use href="#base" fill="url(#mint)" stroke="#effffa"/>
-    <g clip-path="url(#cut)"><circle cx="8" cy="124" r="89" fill="#0cbeb4" opacity=".35"/><circle cx="176" cy="45" r="131" fill="#ecfefe" opacity=".24"/></g>
-    <g fill="#fff"><rect x="16" y="16" width="35" height="7" rx="3.5"/><rect x="55" y="16" width="13" height="7" rx="3.5" opacity=".7"/></g>
+  <g transform="translate(72 97) rotate(-22)" filter="url(#shadow)">
+    <use href="#base" fill="#161617" y="2"/><use href="#base" fill="url(#graphite)" stroke="#85817b"/>
+    <use href="#base" fill="url(#grain)"/>
+    <g clip-path="url(#cut)" stroke="#fff" stroke-opacity=".25" stroke-width=".55">
+      <circle cx="-45" cy="-22" r="98"/><circle cx="-45" cy="-22" r="103"/><circle cx="-45" cy="-22" r="108"/><circle cx="-45" cy="-22" r="113"/><circle cx="-45" cy="-22" r="118"/><circle cx="-45" cy="-22" r="123"/>
+    </g>
+    <path fill="url(#gold)" d="M15 16h36v5H15zM15 25h21v2H15z"/>
   </g>
-  <g transform="translate(277 18) rotate(16)" filter="url(#shadow)">
-    <use href="#base" y="2" fill="#d89abe"/><use href="#base" fill="url(#rose)" stroke="#fff5f7"/>
-    <g clip-path="url(#cut)" stroke="white" stroke-opacity=".35" stroke-width="1"><circle cx="193" cy="153" r="88"/><circle cx="193" cy="153" r="96"/><circle cx="193" cy="153" r="104"/><circle cx="193" cy="153" r="112"/><circle cx="193" cy="153" r="120"/></g>
-    <use href="#tap" x="171" y="24"/>
+  <g transform="translate(286 15) rotate(17)" filter="url(#shadow)">
+    <use href="#base" y="2" fill="#80551e"/><use href="#base" fill="url(#gold)" stroke="#ffdf9f"/>
+    <use href="#base" fill="url(#grain)"/>
+    <g clip-path="url(#cut)" stroke="#7a531c" stroke-opacity=".4" stroke-width=".55">
+      <circle cx="226" cy="169" r="90"/><circle cx="226" cy="169" r="96"/><circle cx="226" cy="169" r="102"/><circle cx="226" cy="169" r="108"/><circle cx="226" cy="169" r="114"/><circle cx="226" cy="169" r="120"/><circle cx="226" cy="169" r="126"/>
+    </g>
+    <use href="#tap" x="176" y="24" color="#69451a"/>
   </g>
-  <g transform="translate(157 78) rotate(-6) scale(1.09)" filter="url(#shadow)">
-    <use href="#base" y="2.5" fill="#3522a4"/><use href="#base" fill="url(#violet)" stroke="#ad9dff"/>
+  <g transform="translate(150 77) rotate(-7) scale(1.14)" filter="url(#shadow)">
+    <use href="#base" y="2" fill="#48361e"/><use href="#base" fill="url(#onyx)" stroke="url(#rim)" stroke-width="1.1"/>
+    <use href="#base" fill="url(#grain)" opacity=".4"/>
     <g clip-path="url(#cut)">
-      <path d="M50 150C143 126 72 27 227-12L227 145Z" fill="url(#sheen)" opacity=".48"/>
-      <g transform="translate(-11 -17) rotate(-15 155 65)"><use href="#waves"/><use href="#waves" y="28"/><use href="#waves" y="56"/><use href="#waves" y="84"/></g>
+      <g opacity=".8" transform="translate(0 -11)">
+        <use href="#waves"/><use href="#waves" y="18"/><use href="#waves" y="36" opacity=".7"/><use href="#waves" y="54" opacity=".4"/><use href="#waves" y="72" opacity=".15"/>
+      </g>
+      <g transform="translate(0 11) rotate(11 130 63)" opacity=".38">
+        <use href="#waves"/><use href="#waves" y="18"/>
+      </g>
     </g>
     <g transform="translate(20 42)"><rect width="32" height="24" rx="5" fill="url(#chip)"/><path d="M0 8h10l4 4v12m4 0V12l4-4h10M0 16h9v8M32 16h-9v8M10 0v8m12-8v8" stroke="#ad813a" stroke-opacity=".75" stroke-width=".85"/></g>
-    <use href="#tap" x="62" y="45" transform="translate(13 11) scale(.8)" opacity=".93"/>
-    <g fill="white"><rect x="20" y="99" width="47" height="5" rx="2.5" opacity=".94"/><rect x="20" y="110" width="27" height="4" rx="2" opacity=".54"/><circle cx="167" cy="104" r="14" opacity=".94"/><circle cx="183" cy="104" r="14" opacity=".55"/></g>
+    <use href="#tap" x="62" y="45" transform="translate(13 11) scale(.8)" color="#f9d898"/>
+    <g fill="url(#chip)">
+      <path d="M20 104h32v3H20zM56 104h14v3H56zM20 112h23v2H20z"/>
+      <circle cx="169" cy="107" r="11"/><circle cx="182" cy="107" r="11" opacity=".7"/>
+    </g>
   </g>
-  <use href="#star" transform="translate(70 57) scale(1.2)" fill="#8060ff"/><use href="#star" x="44" y="89" fill="#b59dff"/>
-  <use href="#star" transform="translate(461 187) scale(1.3)" fill="#805efa"/><use href="#star" transform="translate(485 161) scale(.57)" fill="#b9a4ff"/>
+  <use href="#star" transform="translate(78 56) scale(.8)" fill="url(#chip)"/>
+  <use href="#star" transform="translate(55 82) scale(.34)" fill="#d1a45a"/>
+  <use href="#star" transform="translate(471 192) scale(.82)" fill="url(#chip)"/>
+  <use href="#star" transform="translate(489 174) scale(.34)" fill="#e4b15b"/>
 </svg>
