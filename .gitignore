@@ -1,0 +1,4 @@
+__pycache__/
+.DS_Store
+public/cards.tmp
+public/status.tmp

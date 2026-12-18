@@ -1,0 +1,54 @@
+name: Refresh cards and publish rCredit
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main' && github.event.repository.visibility == 'public'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Retrieve the last published catalogue
+        run: |
+          url="https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}/cards.json?run=${GITHUB_RUN_ID}"
+          previous="$RUNNER_TEMP/previous.json"
+          code=$(curl --silent --show-error --location --max-time 30 --output "$previous" --write-out '%{http_code}' "$url")
+          case "$code" in
+            200) echo "PREVIOUS_CATALOGUE=$previous" >> "$GITHUB_ENV" ;;
+            404) echo 'First deployment: using the bundled catalogue.' ;;
+            *) echo "Cannot read previous deployment: HTTP $code"; exit 1 ;;
+          esac
+      - name: Import personal cards and detect changes
+        run: python3 sync.py
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: public
+
+  deploy:
+    needs: refresh
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v5
+        id: publish

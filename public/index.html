@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>rCredit — Compare credit cards</title>
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header><div class="wrap top">
+    <a class="brand" href="./"><img width="39" height="36" src="assets/mark.svg" alt="">rCredit</a>
+    <nav aria-label="Main">
+      <button id="browse" aria-current="page">Explore cards</button>
+      <button id="saved"><i data-icon="heart"></i>Saved <span id="savedCount"></span></button>
+    </nav>
+    <button class="data" data-action="data" aria-label="Data sources"><i data-icon="info"></i><span>Data sources</span></button>
+    <label class="market"><img id="flag" alt="" src="assets/ca.svg"><span id="marketName">Canada</span><i data-icon="chevron-down"></i>
+      <select id="country" aria-label="Market"><option value="ca">Canada</option><option value="us">United States</option></select>
+    </label>
+  </div></header>
+  <main>
+    <section class="hero"><div class="wrap">
+      <div><h1 id="title">Find your next <em>card.</em></h1>
+      <p id="subtitle">Compare rewards, fees and interest rates side by side.</p></div>
+      <img class="hero-art" alt="" src="assets/cards.svg">
+    </div></section>
+    <div class="wrap catalogue">
+      <div class="filters">
+        <label class="search"><i data-icon="search"></i><input type="search" id="search" placeholder="Search cards, banks or rewards" aria-label="Search cards, banks or rewards"></label>
+        <label class="select"><i data-icon="landmark"></i><span>All issuers</span><i data-icon="chevron-down"></i><select id="issuer" aria-label="Issuer"></select></label>
+        <label class="select"><i data-icon="gift"></i><span>Rewards</span><i data-icon="chevron-down"></i>
+          <select id="reward" aria-label="Rewards"><option value="">Rewards</option><option value="cash">Cash back</option><option value="points">Points</option><option value="miles">Miles</option><option value="none">No rewards</option></select>
+        </label>
+        <label class="select"><i data-icon="banknote"></i><span>Annual fee</span><i data-icon="chevron-down"></i>
+          <select id="fee" aria-label="Annual fee"><option value="">Annual fee</option><option value="0">No annual fee</option><option value="100">Up to $100</option><option value="200">Up to $200</option><option value="high">Over $200</option></select>
+        </label>
+        <button id="more" aria-expanded="false" aria-controls="advanced"><i data-icon="sliders-horizontal"></i>More filters</button>
+      </div>
+      <div id="advanced" hidden>
+        <label>Card type<select id="type"><option value="">Any type</option><option value="student">Student</option><option value="secured">Secured</option><option value="charge">Charge</option></select></label>
+        <label>Network<select id="network"><option value="">Any network</option></select></label>
+        <label>Purchase APR<select id="apr"><option value="">Any rate</option><option value="15">Up to 15%</option><option value="20">Up to 20%</option><option value="25">Up to 25%</option></select></label>
+        <label class="check"><input type="checkbox" id="noFx"> No foreign transaction fee</label>
+      </div>
+      <div class="toolbar">
+        <h2 id="count" aria-live="polite">Loading cards…</h2><button id="reset" hidden>Clear filters</button>
+        <button id="freshness" data-action="data" aria-live="polite"></button>
+        <label class="sort"><i data-icon="arrow-down-up"></i><span id="sortLabel">Featured</span><i data-icon="chevron-down"></i>
+          <select id="sort" aria-label="Sort by"><option value="">Featured</option><option value="recent">Recently changed</option><option value="fee">Lowest fee</option><option value="apr">Lowest starting APR</option><option value="name">Card name</option><option value="issuer">Issuer</option></select>
+        </label>
+        <div class="views"><button aria-label="Grid view" aria-pressed="true" id="grid"><i data-icon="layout-grid"></i></button><button id="list" aria-pressed="false" aria-label="List view"><i data-icon="list"></i></button></div>
+      </div>
+      <section id="results" aria-label="Credit cards"></section>
+      <button id="load" class="secondary" hidden>Show more cards<i data-icon="chevron-down"></i></button>
+      <footer><div id="coverage"></div><div>Adapted from <a href="https://github.com/thedavidweng/opencard-db">OpenCard DB</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) and government data. <button data-action="data">Sources &amp; limitations</button></div></footer>
+    </div>
+  </main>
+  <aside id="tray" hidden aria-label="Selected for comparison"></aside>
+  <dialog id="modal" aria-labelledby="dialogTitle"></dialog>
+</body>
+</html>
