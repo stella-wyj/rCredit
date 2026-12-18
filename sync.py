@@ -8,8 +8,10 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 
+import bmo
 import canada
 import chase
+import partners
 import us_survey
 
 PUBLIC = Path(__file__).parent / 'public'
@@ -168,6 +170,8 @@ def collect(previous):
                 cards.append(card)
                 ca.add(identity)
         cards.extend(survey.result())
+    bmo.enrich(cards)
+    partners.enrich(cards)
     validate(cards)
     return cards, sorted(stale)
 

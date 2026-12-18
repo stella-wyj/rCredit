@@ -8,6 +8,7 @@
   <title>rCredit — Compare credit cards</title>
   <link rel="icon" href="assets/mark.svg">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="compare.css">
   <script type="module" src="app.js"></script>
 </head>
 <body>
@@ -15,6 +16,7 @@
     <a class="brand" href="./"><img width="39" height="36" src="assets/mark.svg" alt="">rCredit</a>
     <nav aria-label="Main">
       <button id="browse" aria-current="page">Explore cards</button>
+      <button id="compareNav"><i data-icon="scale"></i>Compare</button>
       <button id="saved"><i data-icon="heart"></i>Saved <span id="savedCount"></span></button>
     </nav>
     <button class="data" data-action="data" aria-label="Data sources"><i data-icon="info"></i><span>Data sources</span></button>
@@ -23,6 +25,18 @@
     </label>
   </div></header>
   <main>
+    <section id="comparison" class="wrap" aria-labelledby="compareTitle" hidden>
+      <div class="compare-intro">
+        <h1 id="compareTitle">Compare <em>cards.</em></h1>
+        <div class="compare-tools">
+          <label class="check"><input id="different" type="checkbox"> Only differences</label>
+          <button class="primary" id="addCard" data-action="pick"><i data-icon="plus"></i>Add card</button>
+        </div>
+      </div>
+      <p id="compareCount" role="status"></p>
+      <div id="matrix"></div>
+      <p class="compare-note">Monthly equivalent is the annual fee divided by 12, not a billing schedule. Points vary in value. Store eligibility depends on the merchant and how the purchase is processed. Check current terms with the issuer.</p>
+    </section>
     <section class="hero"><div class="wrap">
       <div><h1 id="title">Find your next <em>card.</em></h1>
       <p id="subtitle">Compare rewards, fees and interest rates side by side.</p></div>
@@ -56,6 +70,8 @@
       </div>
       <section id="results" aria-label="Credit cards"></section>
       <button id="load" class="secondary" hidden>Show more cards<i data-icon="chevron-down"></i></button>
+    </div>
+    <div class="wrap">
       <footer><div id="coverage"></div><div>Adapted from <a href="https://github.com/thedavidweng/opencard-db">OpenCard DB</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) and government data. <button data-action="data">Sources &amp; limitations</button></div></footer>
     </div>
   </main>
